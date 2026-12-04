@@ -157,15 +157,13 @@ public class Robot extends LoggedRobot {
     //   module.resetEncoders();
     // }  
     long start = System.currentTimeMillis();
-    if(System.currentTimeMillis() - start < 3000)
+    while(System.currentTimeMillis() - start < 3000)
       {for(CustomSwerveModule module : modules) {
         module.setDriveSpeed(0.1);
       }
       }
-    else{
-      for(CustomSwerveModule module : modules) {
-        module.setDriveSpeed(0);
-      }
+    for(CustomSwerveModule module : modules) {
+      module.setDriveSpeed(0);
     }
   }
  @Override 
