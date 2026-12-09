@@ -24,17 +24,11 @@ public class Robot extends LoggedRobot {
   private XboxController DriverPad = Controls.getDriver();
   //private XboxController OperatorPad = Controls.getOperator();
     
-  // Conveyor motors
-  private final SparkMax leadscrew = new SparkMax(47, MotorType.kBrushless);
-  private final SparkMax conveyor = new SparkMax(43, MotorType.kBrushless);
-  private final SparkMax conveyor2 = new SparkMax(45, MotorType.kBrushless);
-
   // * Initializes Pigeon (Velocity/Gyro Info Provider)
   private final Pigeon2 pigeon = new Pigeon2(20);
   
   // * Declares Swerve Module Instruction Set
   private SwerveModuleState[] moduleStates;
-  private SwerveModuleState[] moduleStates2;
   
   public Robot() {
     // * Starts The Connection To The Logger (AdvantageScope)
@@ -130,24 +124,6 @@ public class Robot extends LoggedRobot {
     for (SwerveModuleState state : moduleStates) {
       modules[i++].updateState(state);
     }
-    //*Conveyor motor controls
-
-    //get triggers to move the conveyor
-    double rightTriggerAux = -DriverPad.getRightTriggerAxis();
-    double leftTriggerAux = DriverPad.getLeftTriggerAxis();
-    conveyor.set((rightTriggerAux < 0) ? rightTriggerAux*0.5 : leftTriggerAux*0.5);
-    conveyor2.set((rightTriggerAux < 0) ? rightTriggerAux*0.5 : leftTriggerAux*0.5);
-    //Get bunpers for the up and down
-    boolean RightBumperButton = DriverPad.getRightBumperButton();
-    boolean LeftBumperbutton = DriverPad.getLeftBumperButton();
-    if(RightBumperButton){
-      leadscrew.set(0.03);
-    }
-    else if(LeftBumperbutton){
-      leadscrew.set(-0.03);
-    }
-    else leadscrew.set(0);
-    //test
   }
 
   @Override
@@ -156,15 +132,6 @@ public class Robot extends LoggedRobot {
     // for (CustomSwerveModule module : modules) {
     //   module.resetEncoders();
     // }  
-    long start = System.currentTimeMillis();
-    while(System.currentTimeMillis() - start < 3000)
-      {for(CustomSwerveModule module : modules) {
-        module.setDriveSpeed(0.1);
-      }
-      }
-    for(CustomSwerveModule module : modules) {
-      module.setDriveSpeed(0);
-    }
   }
  @Override 
  public void autonomousPeriodic() {
@@ -183,8 +150,6 @@ public class Robot extends LoggedRobot {
     SwerveModuleState alignedState = new SwerveModuleState();
     alignedState.angle = Rotation2d.fromRotations(0);
     alignedState.speedMetersPerSecond = 0;
-    leadscrew.set(0);
-    conveyor.set(0);
     for (CustomSwerveModule module : modules) {
       module.updateState(alignedState);
     }
